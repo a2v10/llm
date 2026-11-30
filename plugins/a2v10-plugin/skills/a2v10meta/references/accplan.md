@@ -108,7 +108,7 @@ accplan/<name>/seed.json
 
 `Parent` у моделі даних зветься **`ParentElem`** (`Account.ParentElem`): `Parent` — зарезервоване слово моделі. Колонка в БД і ключ у `seed.json` — `Parent`. Для форми (`fields`) ім'я поля — `Parent`.
 
-**Локалізація**, яку дає застосунок ([localization.md](localization.md)): `@[<model>]` — заголовок картки (`@[Account] [361]`). Підписи колонок і значення `AccountType` / `NormalBalance` дає платформа ([localization.md](localization.md) → «Ключі платформи»).
+**Локалізацію плану дає платформа** ([localization.md](localization.md) → «Ключі платформи»), застосунок не пише нічого: `@Account` — заголовок картки (`@[Account] [361]`), `@Accounts` — вкладка плану, `@Account.Browse` — діалог вибору рахунку, `@Account.All` — «усі» у фасеті звіту чи журналу за полем `account` (version >= 8675); підписи колонок і значення `AccountType` / `NormalBalance`. Ключі складені з `model`, тому вона — `Account`.
 
 **Меню:** план — самостійний вхід, пункт `/accplan/<name>` ([menu.md](menu.md)).
 

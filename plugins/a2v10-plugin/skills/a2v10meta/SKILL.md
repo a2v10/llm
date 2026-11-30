@@ -11,7 +11,7 @@ description: >
   already says classic: this skill asks whether metadata-driven or classic;
   classic then hands off to the a2v10 skill.
   Endpoint folder without metadata.json: a2v10 skill.
-  Platform build 8674.
+  Platform build 8675.
 ---
 
 # A2v10 Metadata-Driven Skill
@@ -30,7 +30,7 @@ The engine does not distinguish endpoint types: the distinction is ours, and it 
 
 One CLI, **`a2`**, in the form `a2 <object> <action>`: it reads the project and applies metadata to the database. Whether an application is metadata-driven at all is its answer too, not a file in the repository. → `references/cli.md`
 
-**Windows: PowerShell 7+ (`pwsh`) is required — check `$PSVersionTable.PSVersion` before any work.** Below 7 → stop and tell the user to install it.
+**Windows: PowerShell 7+ (`pwsh`) is required — check `$PSVersionTable.PSVersion` before any work.** Windows PowerShell 5.1 lacks what commands are written in by default — `&&`/`||`, `?:`, `??`, and its `>` writes UTF-16 — so they fail and get patched turn after turn. Below 7 → stop, tell the user why and the install command: `winget install --id Microsoft.PowerShell --source winget`.
 
 ## 3. Mechanics
 

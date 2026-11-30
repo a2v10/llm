@@ -2,16 +2,7 @@
 
 The user asked to bring the application to the platform version this skill is written against.
 
-## 1. The CLI first
-
-```
-dotnet tool update --global A2v10.CLI
-```
-
-`a2 view validate` loads a view through the engine the **CLI** carries — a stale CLI validates
-against the wrong engine. Failed (no network, no SDK) → say so and continue; nothing below needs it.
-
-## 2. The scaffold is the reference
+## 1. The scaffold is the reference
 
 The scaffold in this skill pins the versions this skill is written against. It ships with the
 skill, so there is no version number to look up anywhere else. Count every `PackageReference`
@@ -24,14 +15,20 @@ A package the scaffold pins and the app does not reference → do not add it —
 `MainApp` counterpart (the module csproj, never the host's). It is the build warning that tells this
 app a newer generation exists; without it the app goes stale without a sign.
 
-## 3. Below → raise. Above → the skill is stale.
+The CLI counts as one more: `a2 --version` against the scaffold's `A2v10.Platform`
+(`cli.md` → Availability).
 
-- **Below the scaffold** → set the app's version to the scaffold's.
-- **Above the scaffold, any single package** → change nothing at all, in any project. The
-  application is newer than this skill, so the scaffold is not the current generation and nothing
-  here is an upgrade. Say so, tell the user to update the skill, and stop.
+## 2. Below → raise. Above → the skill is stale.
 
-## 4. The key type — `dbo.platformid`
+- **Below the scaffold** → set the app's version to the scaffold's. The CLI below →
+  `dotnet tool update --global A2v10.CLI --version <the scaffold's A2v10.Platform>`; failed (no
+  network, no SDK) → say so and continue, nothing below needs it.
+- **Above the scaffold, any single package or the CLI** → change nothing at all, in any project
+  and in the CLI. The application or the machine is newer than this skill, so the scaffold is not
+  the current generation and nothing here is an upgrade. Say so, tell the user to update the skill,
+  and stop.
+
+## 3. The key type — `dbo.platformid`
 
 The platform script needs `dbo.platformid` — the type of the application's keys — declared before
 it; without it the apply of `full.sql` stops at its first statement. The app's main module has no
@@ -40,7 +37,7 @@ app's PK type (`bigint` | `int` | `uniqueidentifier`, read with `a2 db`), and pu
 `inputFiles` of the host's `sql.json` — as in `scaffold/WebApp/sql.json`. Declared once for the life
 of the database: an existing `platformid.sql` is never edited.
 
-## 5. The user rebuilds
+## 4. The user rebuilds
 
 Editing pins restarts nothing. Finish by naming what changed and asking the user to rebuild and
 restart the application — the host is never yours to build (SKILL.md §4).

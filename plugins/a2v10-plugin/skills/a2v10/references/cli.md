@@ -6,15 +6,19 @@ Run `a2` from the **application root** — the project root, **not** the host fo
 
 ## Availability
 
-Before using it, make sure the `a2` CLI is available — check with `a2 --version`. If it is not, it's a .NET global tool ([A2v10.CLI](https://www.nuget.org/packages/A2v10.CLI) on NuGet), so install it (requires the .NET SDK):
+Before using it, make sure the `a2` CLI is available — check with `a2 --version`. It is a .NET global tool ([A2v10.CLI](https://www.nuget.org/packages/A2v10.CLI) on NuGet), one per machine; it requires the .NET SDK.
+
+**The CLI's version is the version of `A2v10.Platform` the host pins** — for a new application, which has no host yet, the scaffold's. The CLI carries its own copy of the platform: `a2 view validate` loads a view through that engine, so a CLI of another version checks against an engine the application does not run.
+
+Missing → install exactly that version:
 
 ```
-dotnet tool install --global A2v10.CLI
+dotnet tool install --global A2v10.CLI --version <version>
 ```
 
-Already installed but outdated → `dotnet tool update --global A2v10.CLI`.
+Installed with another version → do not change it; tell the user both versions. The tool serves every application on the machine, and bringing it and the packages to one version is the platform update (`update-platform.md`), done on the user's request.
 
-The command set grows over time. If `a2` reports an **unknown command or flag** that this skill documents, the local tool is stale: run `dotnet tool update --global A2v10.CLI` once and retry. Do this before assuming a command doesn't exist.
+An **unknown command or flag** that this skill documents means the CLI is older than this skill — another version than the host's, or a host below the scaffold. Either way it is the case above, not a missing command.
 
 ## Core principle: a CLI for the LLM, not for a human
 

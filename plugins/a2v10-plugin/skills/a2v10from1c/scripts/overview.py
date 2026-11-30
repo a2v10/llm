@@ -11,7 +11,10 @@ import collections
 import io
 import json
 import os
+import sys
 
+# `python -I` прибирає теку скрипта з шляхів імпорту; dumplib лежить поруч, тож лише її й повертаємо.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dumplib
 
 
@@ -25,6 +28,8 @@ def main():
 
     objects = dumplib.load(args.dump)
     by_kind = collections.Counter(k.split(".", 1)[0] for k in objects)
+    dead_by_kind = collections.Counter(k.split(".", 1)[0] for k, v in objects.items()
+                                       if dumplib.marked_dead(v))
 
     lines = []
 
@@ -42,11 +47,12 @@ def main():
             lines.append("УВАГА: дамп частковий, відбір --only")
         lines.append("")
 
-    lines.append("склад дампу:")
+    lines.append("склад дампу:                      усього  з маркером мертвого")
     for kind, count in sorted(by_kind.items(), key=lambda x: -x[1]):
-        lines.append("  %-32s %d" % (kind, count))
+        lines.append("  %-32s %6d  %6d" % (kind, count, dead_by_kind[kind]))
 
-    # Найбільші об'єкти: за кількістю полів — за ними видно, чим система зайнята.
+    # Найбільші об'єкти: за кількістю полів — за ними видно, чим система зайнята. Виведене з
+    # експлуатації нічим її не займає, тому з маркером мертвого сюди не потрапляє.
     def members(obj):
         total = len(obj.get("fields") or []) + len(obj.get("dimensions") or []) \
             + len(obj.get("resources") or []) + len(obj.get("values") or [])
@@ -54,8 +60,9 @@ def main():
             total += len(table.get("fields") or [])
         return total
 
-    biggest = sorted(objects.items(), key=lambda kv: -members(kv[1]))[:args.top]
-    lines += ["", "найбільші об'єкти (полів усього, включно з табличними частинами):"]
+    live = [(k, v) for k, v in objects.items() if not dumplib.marked_dead(v)]
+    biggest = sorted(live, key=lambda kv: -members(kv[1]))[:args.top]
+    lines += ["", "найбільші об'єкти без маркера мертвого (полів усього, включно з табличними частинами):"]
     for key, obj in biggest:
         lines.append("  %-52s %4d  %s" % (key, members(obj), dumplib.synonym(obj, args.lang)))
 

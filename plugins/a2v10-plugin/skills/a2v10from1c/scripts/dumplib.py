@@ -7,6 +7,11 @@ import io
 import json
 import os
 import re
+import sys
+
+# Вивід — UTF-8 за будь-якого запуску: консоль Windows інакше бере кодову сторінку, і кирилиця
+# ламається чи валить print. PYTHONIOENCODING тут не опора — `python -I` її вимикає.
+sys.stdout.reconfigure(encoding="utf-8")
 
 # Токен типу в дампі: cfg:<Що>.<Ім'я>. Посилальні види закінчуються на Ref; ще два
 # види адресують не об'єкт-сховище, а множину типів.
@@ -67,6 +72,12 @@ def load(dump):
 def has_file(dump, key, filename):
     kind, name = key.split(".", 1)
     return os.path.exists(os.path.join(dump, kind, name, filename))
+
+
+def marked_dead(obj):
+    """Маркер вендора в імені (`deadMarker`, ставить інструмент). Мертвих за читачами чи за «ѳ» у
+    синонімі тут немає — це суд розбору (Ж-4, Ж-5), не виміру."""
+    return bool(obj.get("deadMarker"))
 
 
 def synonym(obj, lang=None):

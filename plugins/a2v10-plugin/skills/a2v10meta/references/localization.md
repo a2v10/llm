@@ -93,6 +93,7 @@ validators: {
 - фасети й панелі: `@Filters`, `@Period`, `@Tags`, `@Filter.Tag.All`, `@Folder`, `@Folders`, `@Ungrouped`;
 - спільна таблиця операцій: `@Operation`, `@Operation.All`, `@Operation.Browse`;
 - закриті набори й колонки платформи: `@StateRole.*`, `@AccountType.*`, `@NormalBalance.*`, `@Parent`, `@SplitBy`, `@InOut`, `@Acc`, `@CorrAcc`;
-- звіти: `@Report.*`, `@Grouping`, `@Data`, `@Total`, `@TurnOver.*`, `@TrialBalance.*`, `@Account`, `@Debit`, `@Credit`, `@Chessboard.*`.
+- план рахунків, його `model` — `Account` ([accplan.md](accplan.md)): `@Account`, `@Accounts`, `@Account.Browse`, `@Account.All` (version >= 8675);
+- звіти: `@Report.*`, `@Grouping`, `@Data`, `@Total`, `@TurnOver.*`, `@TrialBalance.*`, `@Debit`, `@Credit`, `@Chessboard.*`.
 
 У `_default.uk.txt` застосунку їх **не дописувати**. Інший переклад — той самий ключ у `_localization` застосунку: він читається після платформних і перекриває їх.

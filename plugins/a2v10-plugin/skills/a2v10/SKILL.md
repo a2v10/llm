@@ -7,7 +7,7 @@ description: >
   A2v10 endpoint, or files matching the A2v10 layout — including when it merely asks what A2v10
   is, what can be built with it, or how to start. Do NOT use for generic
   SQL, XAML, or TypeScript unrelated to A2v10.
-  Platform build 8674.
+  Platform build 8675.
 ---
 
 # A2v10 Platform Skill
@@ -29,9 +29,9 @@ not from here (see **§6 Workflow**).
 
 A read-only CLI named **`a2`** inspects a project for you — its config (`a2 app config` — tenancy, modules, …) and database (tables, columns, references), and it loads a view through the engine's own loader (`a2 view validate`), as JSON. It is the standard way to learn an existing project, and the tool that every *use the `a2` CLI to …* in this skill refers to. The command set grows over time.
 
-**`a2` is required — check `a2 --version` before any work, new project or existing.** Missing → install it from NuGet ([A2v10.CLI](https://www.nuget.org/packages/A2v10.CLI)); can't install → stop and tell the user. Never proceed without it. Commands and output shapes → `references/cli.md`.
+**`a2` is required — check `a2 --version` before any work, new project or existing.** Missing → install it from NuGet ([A2v10.CLI](https://www.nuget.org/packages/A2v10.CLI)) at the version `references/cli.md` → Availability names; can't install → stop and tell the user. Never proceed without it. Commands and output shapes → `references/cli.md`.
 
-**Windows: PowerShell 7+ (`pwsh`) is required — check `$PSVersionTable.PSVersion` before any work.** Below 7 → stop and tell the user to install it.
+**Windows: PowerShell 7+ (`pwsh`) is required — check `$PSVersionTable.PSVersion` before any work.** Windows PowerShell 5.1 lacks what commands are written in by default — `&&`/`||`, `?:`, `??`, and its `>` writes UTF-16 — so they fail and get patched turn after turn. Below 7 → stop, tell the user why and the install command: `winget install --id Microsoft.PowerShell --source winget`.
 
 ## 3. Model — how the engine works (syntax)
 

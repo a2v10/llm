@@ -5,7 +5,7 @@
 таблиці, поки до об'єкта не дійде свій розділ (references/perimeter.md): таблиця, що прийшла
 пізніше, впізнає свої рядки за ключем запису джерела.
 
-    python closure.py --dump build Document.Ім'я [ще...] [--manual Document.Ім'я ...]
+    python closure.py --dump build Document.Імʼя [ще...] [--manual Document.Імʼя ...]
                       [--out файл] [--perimeter файл]
 
 `--manual` — чорні ходи (ручна операція, правка рухів): подія, але її регістри не
@@ -16,7 +16,11 @@
 
 import argparse
 import collections
+import os
+import sys
 
+# `python -I` прибирає теку скрипта з шляхів імпорту; dumplib лежить поруч, тож лише її й повертаємо.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dumplib
 
 # Периметр віднімає лише види зберігання. Наскрізні види — загальні модулі, функціональні

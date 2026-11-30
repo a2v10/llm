@@ -18,12 +18,12 @@
 | що приходить до подій розділу таблицею, а що колонкою | `closure.py` | довідники таблицями, документи чужих розділів колонками; посилання за межі дампу |
 | що дамп пропонує вважати однією подією | `candidates.py` | найбільша компонента за кожною ознакою **окремо** |
 | які сутності — предметне ядро | `refs.py` | вхідні посилання за об'єктами, а не за полями |
-| чи живий реквізит | `readers.py` | нуль читачів або єдиний в оновленні бази |
+| чи живий реквізит | `readers.py` | нуль читачів у модулях і прив'язок на формах, або єдиний читач в оновленні бази |
 
 ```
 python scripts/overview.py   --dump build --lang uk --out звіт.txt
 python scripts/section.py    --dump build Покупки --lang uk --out закупівлі.txt
-python scripts/closure.py    --dump build Document.Ім'я --perimeter perimeter.tsv
+python scripts/closure.py    --dump build Document.Імʼя --perimeter perimeter.tsv
 python scripts/candidates.py --dump build --reg-cap 3
 python scripts/refs.py       --dump build --from Document --top 40
 python scripts/readers.py    --source source/Configuration ІмʼяРеквізиту
@@ -32,8 +32,8 @@ python scripts/readers.py    --source source/Configuration ІмʼяРеквіз�
 Аргумент `section.py` — ключ підсистеми, як він записаний у `subsystems.json` (у цьому прикладі —
 `Покупки`); імена 1С не перекладаються.
 
-`readers.py` — єдиний, хто ходить у вивантаження: читачів шукають у модулях, а коду в дампі немає.
-Він обходить усі модулі й працює хвилини, а не секунди; імена можна передавати пачкою, файли
+`readers.py` — єдиний, хто ходить у вивантаження: читачів шукають у модулях і формах, а їх у дампі
+немає. Він обходить усі модулі й форми та працює хвилини, а не секунди; імена можна передавати пачкою, файли
 читаються один раз на всі.
 
 ## Вимір пишеться у файл, а не в діалог

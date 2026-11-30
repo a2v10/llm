@@ -82,7 +82,8 @@ however they run the app), where they can see and stop it.
 Do not run it yourself. `dotnet run` is a long-lived process: in the foreground it hangs your
 turn; backgrounded it becomes an orphan the user can't see — it holds the port and locks the
 build DLLs, and you'll end up hunting it down by PID just to unblock the next build. Build, set
-up the DB, tell the user it's ready, and hand off.
+up the DB, tell the user it's ready, and hand off with the login `admin@admin.com` / `Admin` — the
+first login asks for the user's own password.
 
 ## 3. Write the skeleton docs — both cases
 

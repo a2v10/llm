@@ -1,4 +1,5 @@
 {
+	"$schema": "@schemas/app-json-schema.json#",
 	"platformid": "bigint",
 	"useGrants": false
 }

@@ -11,7 +11,11 @@
 
 import argparse
 import collections
+import os
+import sys
 
+# `python -I` прибирає теку скрипта з шляхів імпорту; dumplib лежить поруч, тож лише її й повертаємо.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dumplib
 
 
@@ -30,7 +34,12 @@ def main():
     args = ap.parse_args()
 
     objects = dumplib.load(args.dump)
-    docs = {k: v for k, v in objects.items() if k.startswith("Document.")}
+    # Виведене з експлуатації подією не є і свідком теж: мертвий регістр, який пишуть два
+    # універсальні документи, склеює їх так само, як живий.
+    docs = {k: v for k, v in objects.items()
+            if k.startswith("Document.") and not dumplib.marked_dead(v)}
+    dead_docs = sum(1 for k, v in objects.items()
+                    if k.startswith("Document.") and dumplib.marked_dead(v))
 
     # 1. Введення на підставі.
     based = set()
@@ -57,11 +66,14 @@ def main():
     narrow = set()
     witnesses = []
     for reg, ds in sorted(writers.items()):
+        if reg in objects and dumplib.marked_dead(objects[reg]):
+            continue
         if 2 <= len(ds) <= args.reg_cap:
             witnesses.append((reg, sorted(ds)))
             narrow |= pairs(ds)
 
-    lines = ["документів у дампі: %d" % len(docs), ""]
+    lines = ["документів без маркера мертвого: %d (з маркером відкинуто %d, і регістри з маркером теж)"
+             % (len(docs), dead_docs), ""]
     for name, edges in (("введення на підставі", based), ("журнали", journals),
                         ("регістр із ≤%d записувачами" % args.reg_cap, narrow)):
         comps = dumplib.components(set(docs), edges)
@@ -77,7 +89,8 @@ def main():
 
     lines += ["", "регістри-свідки та їхні записувачі:"]
     for reg, ds in witnesses:
-        lines.append("  %s" % reg)
+        # Вид, якого інструмент не читає: маркера в дампі немає, і вгадувати його за іменем не можна.
+        lines.append("  %s%s" % (reg, "" if reg in objects else "  (поза дампом)"))
         lines.append("      " + ", ".join(ds))
 
     lines += ["", "групи за вузьким регістром (≥2):"]

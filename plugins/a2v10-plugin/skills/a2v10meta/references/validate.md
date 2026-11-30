@@ -18,7 +18,7 @@ a2 meta validate <endpoint>
 { "success": true,
   "data": { "endpoint": "catalog/nosuch",
             "checks": { "declaration": "failed" },
-            "error": "catalog/nosuch/metadata.json: declares neither 'table' nor 'storage', so nothing says where the data lives.\n    \"table\":   \"<TableName>\"     - if this endpoint has its own table;\n    \"storage\": \"/catalog/<name>\" - if it is a second one over a table declared elsewhere (a document over a shared table, a second screen).\n  There is no default: an absent 'table' is not a shared table and not a derived name." },
+            "error": "No endpoint at \"catalog/nosuch\": \"catalog/nosuch/metadata.json\" does not exist." },
   "error": null }
 ```
 
@@ -29,7 +29,7 @@ a2 meta validate <endpoint>
 | `data.error` | що не так з endpoint'ом — повідомлення тієї стадії, що впала. Правиться файл |
 | `error` (зовнішній) | команда не запустилась (немає `platformid`, не той каталог). Правиться оточення, не endpoint |
 
-Код виходу завжди `0`: відповідь читають із JSON. Тека без `metadata.json` (одруківка в адресі) дає те саме повідомлення, що порожній `{}`, — як вище.
+Код виходу — `0` при `data` (знахідка теж) і `1`, коли команда не запустилась; відповідь читають із JSON. Адреса без `metadata.json` — окреме повідомлення, як вище: правиться адреса, не файл; адреса в лапках, невидимі символи виписані (`\r`) (version >= 8675).
 
 ## Стадії
 
@@ -41,8 +41,9 @@ a2 meta validate <endpoint>
 | `schema` | `metadata.json` і файли його операцій — проти схеми свого виду з `@schemas` застосунку: кожен ключ, його місце, регістр, значення переліків (version >= 8670) | у звичайного endpoint'а і в `report` |
 | `screen` | XAML, шаблон і `.d.ts` кожної форми | у звичайного endpoint'а і в `report` |
 | `print` | `Model` кожного оголошеного бланка, перетворений у SQL | у звичайного endpoint'а |
+| `localization` | ключі з `model` (`@<Model>`, `@<колекція>`, `.Browse`, `.All`) проти словника застосунку в його локалі (`Globalization:Locale`): ім'я, яке словник пише лише в іншому регістрі (`BankAccount` при `model` = `Bankaccount`), — помилка (version >= 8675) | у звичайного endpoint'а |
 
-`report` не має `print`. Системний endpoint (екран і дані в коді) — жодної: порожній `checks` значить «нічого не перевірено», а не «пройдено».
+`report` не має `print` і `localization`. Системний endpoint (екран і дані в коді) — жодної: порожній `checks` значить «нічого не перевірено», а не «пройдено».
 
 ## Цикл
 
@@ -55,3 +56,4 @@ a2 meta validate <endpoint>
 - **Що збереження й проведення працюють.** Обидва пишуть дані, тому валідація їх не запускає; їх перевіряє перший прогін на стенді.
 - **Що бланк надрукується.** Розкладку бланка не читає ніхто: клітинка над полем, якого немає в `Model`, друкується порожньою.
 - **Що endpoint досяжний.** Меню не перевіряється — [menu.md](menu.md).
+- **Що endpoint перекладено.** `localization` ловить лише ім'я, написане в словнику в іншому регістрі; ключа немає зовсім — стадія пройдена, а екран покаже сам ключ. Які ключі потрібні — [localization.md](localization.md).
