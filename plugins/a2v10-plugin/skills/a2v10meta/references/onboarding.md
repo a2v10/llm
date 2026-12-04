@@ -4,7 +4,7 @@ Reached from `SKILL.md` §6 when the project has no `CLAUDE.md`. It ends with `C
 
 ## Which way this goes — one check
 
-**Are any endpoints already declared?** A `<kind>/` subfolder with a `metadata.json` in it, or any endpoint folder with a `model.json` — a classic one, `references/classic.md` — under a module root from `a2 app config`.
+**Are any endpoints already declared?** A `<kind>/` subfolder with a `metadata.json` in it, or any endpoint folder with a `model.json` — a classic one, `references/classic.md` — under a module root from `a2 app config`. A folder with no host yet has none: there `a2 app config` answers `Root host not found`.
 
 - **none** → **a new application.** Everything below applies as written.
 - **some** → **an application that exists and was simply never recorded.** Nothing is being created: **do not copy `scaffold/`, do not touch a declaration that is already there.** Missing are `CLAUDE.md` and `DOMAIN.md`, and nothing else — except in a classic application whose host does not reference `A2v10.Metadata`: it also needs the package and `services.UseAppMetadata()`, as `scaffold/WebApp` has them. Name both to the user; the host project is theirs.
@@ -33,11 +33,13 @@ Phase 1 is a conversation and writes **nothing** to disk. Phase 2 writes **every
 - no purpose ("just an A2v10 metaapplication") → go straight to Phase 2 and write the shell only, no endpoints;
 - a purpose is named but too vague to model ("an app for accounting") → settle what it actually does first. A domain you cannot name you cannot classify.
 
-**Propose the structure — do not interrogate.** The request already carries most of the answer. Restate the domain and lay out the entities you infer, each with its kind, and ask only where a choice genuinely changes the outcome. A list of questions here is the wrong move; a proposal the user corrects is the right one.
+**Propose the structure — do not interrogate.** The request already carries most of the answer. Restate the domain and lay out the entities you infer, each with its kind, and settle every choice yourself, naming it in the proposal as yours. The proposal ends with one question — does this match? A list of questions here is the wrong move; a proposal the user corrects is the right one.
+
+**What the request needs, and nothing more.** Every entity you propose answers something the user said. One nothing in the request calls for — a transfer because there are several stores, VAT rates because the example has them, a report nobody asked for — is neither proposed nor asked about: the user adds it later as an ordinary task. A guess offered as a question is still a guess. This cuts entities of the domain, not what a document carries by default: documents are numbered (`autonum`) without being asked.
 
 This step is **classification, not design** — the kind list is closed (`references/kinds.md`). Read the request against it:
 
-- "приход, расход, перемещение" are **three documents** — three menu items, nobody switches a receipt into a transfer. Whether they share one table is a separate choice (`storage` over one root). **Operations** are what the user switches inside one open document ("от поставщика", "безвозмездное получение"): one form, one register, several postings — a document with `operations`;
+- "приход, расход, перемещение" are **three documents** — three menu items, nobody switches a receipt into a transfer. They share one table — the root, each document over `storage`; a document gets its own table only for a different meaning that shares no journal with the root's documents (`references/metadata.md` → «`document` — таблиця й операції»). **Operations** are what the user switches inside one open document ("от поставщика", "безвозмездное получение"): one form, one register, several postings, one direction — a document with `operations`; money or goods coming in and going out are two documents even with the same form;
 - stock levels, balances, debts are a `journal` — never a table someone writes into directly;
 - "отчёты" are `report` endpoints over a journal surface;
 - everything that is just a list of things — goods, warehouses, units, counterparties — is a `catalog`.
@@ -48,14 +50,14 @@ Propose the **application name** here as well: it becomes the folder, the projec
 
 ## Phase 2 — write it
 
-No further questions. In this order — and `examples/warehouse/` is what the result looks like when it is done: one declaration file per folder, nothing else.
+No further questions. In this order — and `examples/warehouse/` is what the result looks like when it is done: one declaration file per folder, nothing else. Its entities are its own: take the form of its files, not its list.
 
 1. **Shell.** Copy `scaffold/` into the project directory — the directory itself (`cp -r scaffold/. <dest>`), since a bash `*` glob skips the dotfiles: `MainApp/`, `WebApp/`, `Tests/`, `AppName.slnx`, and `.gitattributes`, `.editorconfig` — LF line endings, UTF-8 without BOM. Rename the solution file to `<AppName>.slnx`. Replace `{{AppName}}` in every copied file (`WebApp/appsettings.json`) and `{{Year}}` with the current year. The scaffold is already a metaapplication — the host carries the `A2v10.Metadata` and `A2v10.Metadata.Xaml` packages and registers `UseAppMetadata().UseAppMetadataXaml()`; nothing else is needed to make `metadataEnabled` true. Without `UseAppMetadataXaml()` data is served, and every generated page is refused (version >= 8671). It also opens `/mcp` to the user's model (`UseMcp`, the `A2v10.Mcp` package, `Mcp:PublicUrl` and `Application:PublicUrl` = `http://localhost:5000`): what the model sees is step 4.
 
    **`{{BlobPath}}` — the folder for files** (`BlobStorage:Path` in `WebApp/appsettings.json`): images and attachments the users upload; tables keep only their ids. Choose it by these rules, without asking:
    - an absolute path, forward slashes: a relative one resolves against whatever folder the host process starts in;
    - outside the project folder and outside the repository: the files are data, not sources — inside, they would be committed, and lost on a clone;
-   - one folder per application: next to the project folder, `<parent of the project folder>/<AppName>.Blobs`.
+   - one folder per application, next to the repository that holds the project, or next to the project folder when it is in none: `<parent of that folder>/<AppName>.Blobs`.
 
    The folder need not exist — the first upload creates it; the host process must be able to write there. Tell the user the path in the hand-off. On a server the folder is the deployment's choice, in that server's `appsettings.json`; it goes into the backup together with the database — rows and files are one whole, neither restores without the other.
 

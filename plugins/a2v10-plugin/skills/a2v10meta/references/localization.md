@@ -83,6 +83,9 @@ validators: {
 | `@<Model>` | заголовок вкладки й діалогу картки: `@<Model> [Id]`; у документа — `@Operation.<документ> [Id]` (version >= 8673) | по одному на endpoint |
 | `@Operation.<код>` | назва операції: деплой пише її в `doc.Operations.Name`, вона ж — заголовок картки; код — ім'я документа (`waybillin`) або `<документ>.<op>` (`receipt.gratis`), а `@Operation.<документ>` — заголовок картки документа з `operations` ([metadata.md](metadata.md) → «Коди операцій») | по одному на код; ще один на документ з `operations` |
 | `@Reports.<звіт>` | заголовок звіту: сторінка, аркуш, файл експорту, слово для моделі в MCP; `<звіт>` — тека (`@Reports.stockturnover`). Не `@Report.*` — це ключі платформи (version >= 8674) | по одному на звіт |
+| `@<Field>.AllData` | плейсхолдер «усі» фільтра звіту; `<Field>` — ім'я поля поверхні, не модель (`@Store.AllData`) | по одному на фільтр звіту, крім `required` |
+| `@<Field>.NoData` | рядок групи звіту без значення («Не вказано»): `@Store.NoData` | по одному на групу звіту |
+| `@<Model>.Choose` | плейсхолдер обов'язкового фільтра звіту — модель цілі, як у `.Browse`: `@Company.Choose` (version >= 8676) | по одному на ціль `required` |
 
 **`@<Model>` фасета — це модель цілі посилання, а не ім'я поля.** Три поля, що дивляться на один довідник, дають один ключ, а не три; поле `HeadCounterparty` із ціллю `/catalog/counterparty` підписується `@Counterparty`.
 
@@ -93,7 +96,7 @@ validators: {
 - фасети й панелі: `@Filters`, `@Period`, `@Tags`, `@Filter.Tag.All`, `@Folder`, `@Folders`, `@Ungrouped`;
 - спільна таблиця операцій: `@Operation`, `@Operation.All`, `@Operation.Browse`;
 - закриті набори й колонки платформи: `@StateRole.*`, `@AccountType.*`, `@NormalBalance.*`, `@Parent`, `@SplitBy`, `@InOut`, `@Acc`, `@CorrAcc`;
-- план рахунків, його `model` — `Account` ([accplan.md](accplan.md)): `@Account`, `@Accounts`, `@Account.Browse`, `@Account.All` (version >= 8675);
+- план рахунків, його `model` — `Account` ([accplan.md](accplan.md)): `@Account`, `@Accounts`, `@Account.Browse`, `@Account.All` (version >= 8675), `@Account.Choose` — рахунок `accountTurnover` (version >= 8676), `accountSchema` і `accountEntries` (version >= 8677); `@CorrAcc.AllData` — кор. рахунок `accountEntries` (version >= 8677);
 - звіти: `@Report.*`, `@Grouping`, `@Data`, `@Total`, `@TurnOver.*`, `@TrialBalance.*`, `@Debit`, `@Credit`, `@Chessboard.*`.
 
 У `_default.uk.txt` застосунку їх **не дописувати**. Інший переклад — той самий ключ у `_localization` застосунку: він читається після платформних і перекриває їх.

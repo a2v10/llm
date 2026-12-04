@@ -172,4 +172,4 @@ ledger/<name>/metadata.json
 
 ## 🚧 Не реалізовано
 
-- **звіти з вибором** над ledger-ом (аналіз і картка рахунку, сальдо в розрізі аналітики). ОСВ і шахматка є — `trialBalance`, `chessboard` ([report.md](report.md)).
+- **картка рахунку** — сальдо на початок і наростаючий залишок над проводками рахунку. ОСВ, шахматка, оборотка, схема й проводки рахунку є — `trialBalance`, `chessboard`, `accountTurnover`, `accountSchema`, `accountEntries` ([report.md](report.md)).
