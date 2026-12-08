@@ -99,7 +99,7 @@
     { "Acc": { "Id": "631" }, "CtSum": 50, "CtEnd": 50 } ] }
 ```
 
-- **`groupBy`** — з `groups` звіту, по порядку; у звіту з `groups` — обов'язковий. `trialBalance`, `chessboard`, `accountSchema` і `accountEntries` мають фіксовані рядки, `groupBy` не пишеться; `accountTurnover` — з `groups`, як `turnover`.
+- **`groupBy`** — з `groups` звіту, по порядку; у звіту з `groups` — обов'язковий. `trialBalance`, `chessboard`, `accountSchema`, `accountEntries`, `accountCard` і `balanceCheck` мають фіксовані рядки, `groupBy` не пишеться; `accountTurnover` — з `groups`, як `turnover`.
 - **`filter`** — `Period` як `{ "From": "yyyy-MM-dd", "To": "yyyy-MM-dd" }` (немає — усі дати); вимір з `filters` звіту — посиланням. Ім'я, якого звіт не знає, — падіння.
 - **Імена чисел у рядку** дає тип звіту:
 
@@ -110,17 +110,20 @@
   | `chessboard` | `Acc` — рахунок дебету; `Sum`; `Cross` — `[ { "Key": "<рахунок кредиту>", "Sum": … } ]` за зростанням коду: колекція звіряється з порядком |
   | `accountTurnover` | групи з `groupBy`; `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`; `DtCross`, `CtCross` — `[ { "Key": "<кор. рахунок>", "Sum": … } ]`: кожен кор. рахунок звіту за зростанням коду, в усіх рядках однаково; без обороту в цьому рядку — елемент без `Sum` (version >= 8676) |
   | `accountSchema` | `CorrAcc`; `DtSum`, `CtSum`. Сальдо — лише в `summary`: `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd` (version >= 8677) |
-  | `accountEntries` | плече: документ — поле ledger-а типу `document` (`Document`), операція — типу `operation`, `CorrAcc`, `Date`; `DtSum`, `CtSum`. `summary` — `DtSum`, `CtSum` (version >= 8677) |
+  | `accountEntries` | плече: документ — поле ledger-а типу `document` (`Document`) і типу `moniker` (`Moniker`, version >= 8678), операція — типу `operation`, `CorrAcc`, `Date`; `DtSum`, `CtSum`. `summary` — `DtSum`, `CtSum` (version >= 8677) |
+  | `accountCard` | документ × сторона: `Document`, `Operation` (за типом, як в `accountEntries`), `Date`; `DtSum`, `CtSum`, `DtBalance`, `CtBalance`. `summary` — `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`. З `Currency` у `filters` — ті самі імена з префіксом `Cur` (`CurCtSum`, `CurCtBalance`, `CurCtEnd`), порожні без валюти у `filter` (version >= 8678) |
+  | `balanceCheck` | `Acc`; кожне посилання плеча, крім походження (`Company`, `Item`, `Store`, …); `FirstDate`, `MinDate`; `MinBalance`, `End` — Дт − Кт зі знаком. `summary` немає (version >= 8678) |
 
-  Рахунок — `{ "Id": "<код>" }`. `accountTurnover`, `accountSchema` і `accountEntries` без `Acc` у `filter` не будуються.
+  Рахунок — `{ "Id": "<код>" }`. `accountTurnover`, `accountSchema`, `accountEntries` і `accountCard` без `Acc` у `filter` не будуються.
 - **`rows` — повний набір рядків сценарію**, як в `expect list`: зайвий рядок — падіння, порядок не важить, у рядку — лише названі числа.
-- **`summary`** — числа над усіма рядками, ті самі імена, що в рядку, у `accountSchema` — сальдо рахунку; лише названі числа (version >= 8677). Лише з `filter` за записом сценарію, інакше — падіння: підсумок складає всю базу прогону.
+- **`summary`** — числа над усіма рядками, ті самі імена, що в рядку, у `accountSchema` і `accountCard` — сальдо рахунку; лише названі числа (version >= 8677). Лише з `filter` за записом сценарію, інакше — падіння: підсумок складає всю базу прогону.
 - **Звіт складає всю базу прогону**, а вона спільна. Тому числа — цього сценарію, лише коли їх обмежує його запис:
   - `filter` за записом сценарію (своя компанія, свій склад) — звіряються всі рядки;
   - інакше — лише рядки, в яких група — запис сценарію;
   - ні того, ні іншого — падіння: такі числа залежать від того, що прогнали раніше.
 
   Тому в кожному сценарії свої записи вимірів. `trialBalance` і `chessboard` групують лише за рахунком — їх обмежує тільки `filter` за записом сценарію (своя компанія). У звіту без такого виміру в `filters` сальдо й кореспонденції сценарій не перевірить: скажи автору.
+- **Сценарій, що проводить у ledger, закінчуй контролем залишків** (version >= 8678): `{ "do": "expect", "report": "/report/<контроль>", "filter": { "Company": { "ref": "firm" } }, "rows": [] }` над звітом `balanceCheck` ([report.md](report.md)). Це факт з обліку, не з декларації: товару не буває менше нуля, хоч би що писав `post`. Переплутаний бік чи склад у проводці дадуть рядок.
 
 ## Чого сценарій не бачить
 
