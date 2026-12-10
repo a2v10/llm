@@ -1,0 +1,11 @@
+; Fields
+@Id=#
+@Number=Number
+@Short=Short name
+@BarCode=Barcode
+@Barcode=Barcode
+@SKU=SKU
+@Start=Start
+@Begin=Begin
+@End=End
+@Address=Address

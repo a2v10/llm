@@ -11,7 +11,7 @@ description: >
   already says classic: this skill asks whether metadata-driven or classic;
   classic then hands off to the a2v10 skill.
   Endpoint folder without metadata.json: a2v10 skill.
-  Platform build 8678.
+  Platform build 8679.
 ---
 
 # A2v10 Metadata-Driven Skill
