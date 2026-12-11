@@ -48,7 +48,7 @@ An endpoint is **one model** — one business entity the engine processes as a s
 - **Generated files are products, not sources.** `deploydatabase.sql` is regenerated from the metadata byte for byte, `app.sql` and `full.sql` are assembled from their `sql.json` on every deploy; an edit inside any of them is gone on the next one — fix the source it came from. `diff.sql` is a proposal — never execute it as part of a task.
 - **`model.json` decides which layer serves a folder, not the folder's parent.** No `model.json`, or `"model": "$meta"` → the metadata layer, and a missing `metadata.json` or `{}` is an error. Any other `model` → a classic folder, under a `<kind>/` too, and not yours. → `references/classic.md`
 - **Every `metadata.json` says where its shape comes from, explicitly.** One axis, three keys: `table` — its own table; `storage` — a table declared elsewhere that it writes into; `surface` — a shape it only reads. **The folder decides which of them is legal** (`document`, `catalog`, `journal` — one of `table`/`storage`; `report` — `surface`; everything else — `table`), **the file decides which one is used**. No defaults, never two, never none. → `references/metadata.md`, checks → `references/validate.md`
-- **A document is what the menu opens; an operation is what is switched inside an open document** — an entry of the document's `operations`, one `<op>.operation.json` holding its `post` and nothing else. waybillin / waybillout / waybillmove are three documents over one table, not three operations: nobody switches a receipt into a transfer. → `references/metadata.md` → «`document` — таблиця й операції»
+- **A document is what the menu opens; an operation is what is switched inside an open document** — an entry of the document's `operations`, one `<op>.operation.json` holding its `post` and nothing else. waybillin / waybillout / waybillmove are three documents over one table, not three operations: nobody switches a receipt into a transfer. → `references/document.md` → «`document` — таблиця й операції»
 - **A document over `storage` owns no table, therefore declares no structure** — only behavior. It is not a rule to remember: it is the file that wrote `storage` instead of `table`.
 
 ## 5. Discipline — orthogonal to the engine
@@ -80,16 +80,16 @@ Unsure → ask; never guess.
 |---|---|
 | create an application — the user has not said metadata-driven or classic → ask; classic → the `a2v10` skill | `references/onboarding.md` |
 | create an endpoint — which kind is it | `references/kinds.md` → `references/metadata.md` |
-| add or change a field | `references/metadata.md` |
+| add or change a field | `references/metadata.md`; its type (domain) — `references/types.md` |
 | set initial values, or how a reference is picked | `references/metadata.md` |
 | turn on a trait | `references/metadata.md` |
 | make a field required, conditional, computed (get / set), inherited | `references/rules.md` |
-| add a document over a shared table, or operations switched inside a document | `references/metadata.md` |
+| add a document over a shared table, or operations switched inside a document | `references/document.md` |
 | spread a kind's endpoints over several folders (hundreds of documents) | `references/kinds.md` → aliases |
-| make a document or an operation post into a journal | `references/metadata.md` → `references/journal.md` |
-| create a document on basis of another (a return from a shipment, a payment from an order) | `references/metadata.md` → `basedOn` |
+| make a document or an operation post into a journal | `references/document.md` → `references/journal.md` |
+| create a document on basis of another (a return from a shipment, a payment from an order) | `references/document.md` → `basedOn` |
 | declare what a journal stores | `references/journal.md` |
-| number documents with a series | `references/kinds.md` → `references/metadata.md` |
+| number documents with a series | `references/kinds.md` → `references/document.md` |
 | declare a chart of accounts | `references/accplan.md` |
 | declare a ledger, make a document post double-entry | `references/ledger.md` |
 | declare a report over a journal | `references/report.md` |

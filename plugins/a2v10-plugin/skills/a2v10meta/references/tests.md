@@ -107,14 +107,14 @@
   |---|---|
   | `turnover` | групи з `groupBy`; на кожне `data`: `Start<Д>`, `In<Д>`, `Out<Д>`, `End<Д>` — `EndQty`, `InSum` |
   | `trialBalance` | `Acc`; `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`; `OffBalance` |
-  | `chessboard` | `Acc` — рахунок дебету; `Sum`; `Cross` — `[ { "Key": "<рахунок кредиту>", "Sum": … } ]` за зростанням коду: колекція звіряється з порядком |
-  | `accountTurnover` | групи з `groupBy`; `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`; `DtCross`, `CtCross` — `[ { "Key": "<кор. рахунок>", "Sum": … } ]`: кожен кор. рахунок звіту за зростанням коду, в усіх рядках однаково; без обороту в цьому рядку — елемент без `Sum` (version >= 8676) |
+  | `chessboard` | `Acc` — рахунок дебету; `Sum`; `Cross` — рахунки кредиту |
+  | `accountTurnover` | групи з `groupBy`; `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`; `DtCross`, `CtCross` — кор. рахунки (version >= 8676) |
   | `accountSchema` | `CorrAcc`; `DtSum`, `CtSum`. Сальдо — лише в `summary`: `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd` (version >= 8677) |
   | `accountEntries` | плече: документ — поле ledger-а типу `document` (`Document`) і типу `moniker` (`Moniker`, version >= 8678), операція — типу `operation`, `CorrAcc`, `Date`; `DtSum`, `CtSum`. `summary` — `DtSum`, `CtSum` (version >= 8677) |
   | `accountCard` | документ × сторона: `Document`, `Operation` (за типом, як в `accountEntries`), `Date`; `DtSum`, `CtSum`, `DtBalance`, `CtBalance`. `summary` — `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`. З `Currency` у `filters` — ті самі імена з префіксом `Cur` (`CurCtSum`, `CurCtBalance`, `CurCtEnd`), порожні без валюти у `filter` (version >= 8678) |
   | `balanceCheck` | `Acc`; кожне посилання плеча, крім походження (`Company`, `Item`, `Store`, …); `FirstDate`, `MinDate`; `MinBalance`, `End` — Дт − Кт зі знаком. `summary` немає (version >= 8678) |
 
-  Рахунок — `{ "Id": "<код>" }`. `accountTurnover`, `accountSchema`, `accountEntries` і `accountCard` без `Acc` у `filter` не будуються.
+  Рахунок — `{ "Id": "<код>" }`. Колекція рахунків (`Cross`, `DtCross`, `CtCross`) — `[ { "Key": "<код>", "Sum": … } ]`: кожен рахунок цієї колекції, що має оборот у звіті, за зростанням коду, в усіх рядках однаково; без обороту в цьому рядку — елемент без `Sum`. Звіряється з порядком, тож, на відміну від чисел рядка, пишуться всі елементи. `accountTurnover`, `accountSchema`, `accountEntries` і `accountCard` без `Acc` у `filter` не будуються.
 - **`rows` — повний набір рядків сценарію**, як в `expect list`: зайвий рядок — падіння, порядок не важить, у рядку — лише названі числа.
 - **`summary`** — числа над усіма рядками, ті самі імена, що в рядку, у `accountSchema` і `accountCard` — сальдо рахунку; лише названі числа (version >= 8677). Лише з `filter` за записом сценарію, інакше — падіння: підсумок складає всю базу прогону.
 - **Звіт складає всю базу прогону**, а вона спільна. Тому числа — цього сценарію, лише коли їх обмежує його запис:

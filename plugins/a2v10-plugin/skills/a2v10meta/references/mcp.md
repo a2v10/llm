@@ -7,13 +7,13 @@
 | Де | Що | Хто пише |
 |---|---|---|
 | `WebApp/Startup.cs` — `services.UseMcp(...)`; `WebApp.csproj` — пакет `A2v10.Mcp` | транспорт `/mcp` і вхід (OAuth) | є в `scaffold/`, не чіпати |
-| `WebApp/appsettings.json` → `Mcp:PublicUrl` | адреса, яку людина вводить у коннектор, без `/mcp` | `scaffold/`: `http://localhost:5000` |
-| `WebApp/appsettings.json` → `Application:PublicUrl` | адреса застосунку: з неї посилання на звіт у відповіді моделі. Немає — `report_query` відмовляє | `scaffold/`: `http://localhost:5000` |
+| `WebApp/appsettings.json` → `Mcp:PublicUrl` | адреса, яку людина вводить у коннектор, без `/mcp` | є в `scaffold/` |
+| `WebApp/appsettings.json` → `Application:PublicUrl` | адреса застосунку: з неї посилання на звіт у відповіді моделі. Немає — `report_query` відмовляє | є в `scaffold/` |
 | `MainApp/mcp.json` | які сутності бачить модель. Файла немає — відмова на будь-якому запиті моделі | `scaffold/` — порожній; список — ти |
 | `MainApp/mcp-instructions.txt` | що це за застосунок | ти |
 | ключ `mcp` у `metadata.json` | що виводиться хибно | ти, лише де треба |
 
-Обидві адреси — та, на якій хост справді слухає. Хост запущено деінде — змінюються обидві.
+**Де хост слухає — `WebApp/Properties/launchSettings.json`**, `applicationUrl` профілю `WebApp`; у `scaffold/` — те саме значення, що в обох `PublicUrl`. Файл лежить у `scaffold/`, бо без нього Visual Studio створює свій з випадковими портами, і хост сідає не там, куди ведуть `PublicUrl`. Адреса — `http`: коннектор входить лише через `claude mcp login`, а той не довіряє сертифікату розробника на `https://localhost`. Порт змінюється в усіх трьох місцях разом.
 
 ## `mcp.json`
 
@@ -78,11 +78,13 @@ A return is created on basis of the document it returns.
 
 ## Підключення
 
-Сервер запускає користувач. Адреса коннектора — `Mcp:PublicUrl` + `/mcp`, за умовчанням `http://localhost:5000/mcp`.
+Коннектор підключає користувач, коли хост запущено. Дай йому дві команди — кожну окремим блоком ` ```powershell ` в один рядок, значення підставлені: у вікні Claude такий блок має кнопку запуску.
 
-- **Claude Code** (вкладка Code у Claude Desktop) — головний клієнт, ходить локально:
-  ```bash
-  claude mcp add --transport http <AppName> http://localhost:5000/mcp
-  ```
-  Вхід і згода відкриваються в браузері — той самий логін, що й у застосунку.
-- **claude.ai і чат Desktop** ходять із хмари: потрібна публічна HTTPS-адреса (тунель), і обидва `PublicUrl` — вона. `mcp-instructions.txt` claude.ai не читає.
+```powershell
+claude mcp add --transport http <AppName> <Mcp:PublicUrl>/mcp
+```
+```powershell
+claude mcp login <AppName>
+```
+
+Друга відкриває браузер — той самий логін, що й у застосунку. Коннектор працює лише в новій сесії в теці проекту: уже відкрита його не бачить — скажи відкрити нову.
