@@ -2,6 +2,8 @@
 
 Папка ендпоінта може тримати **обидва** файли. `metadata.json` володіє даними: SQL, деплой, команди. `model.json` володіє екраном: `view`, `template`, і все, що він умів завжди — roles, permissions, popups. Одиниця — **дія**: `index` на процедурі, `edit` на шарі метаданих, обидві над однією таблицею, яку деплоїть один файл.
 
+**Команда, написана в `model.json`** (`"commands": { "refill": { "type": "sql", "procedure": … } }`), виконується як у класичному endpoint-і: своя процедура, права з `model.json` (version >= 8680). Ім'я команди шару — `post`, `unpost`, `fill`, `fetch`, `lookup`, `fetchFolder`, `deleteFolder`, `<поле>.unique`, без огляду на регістр — відмова при читанні файлу. Заповнення документа процедурою — `fill` у `metadata.json` ([document.md](document.md) → `fill`).
+
 Матеріалізація — це отримати згенерований екран текстом, щоб правити далі руками. Команда: `a2 meta materialize <endpoint> <action> view|template`, формат виводу — [cli.md](cli.md).
 
 ## Перемикач — значення `model`, не окремий ключ

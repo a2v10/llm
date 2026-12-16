@@ -178,7 +178,7 @@ catalog/
 
 ### `document`
 
-Таблиця й операції, `autonum`, `post`, `basedOn` — [document.md](document.md).
+Таблиця й операції, `autonum`, `post`, `basedOn`, `fill` — [document.md](document.md).
 
 ### `fixed` — вікно в підмножину
 

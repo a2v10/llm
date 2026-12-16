@@ -11,7 +11,7 @@ description: >
   already says classic: this skill asks whether metadata-driven or classic;
   classic then hands off to the a2v10 skill.
   Endpoint folder without metadata.json: a2v10 skill.
-  Platform build 8679.
+  Platform build 8680.
 ---
 
 # A2v10 Metadata-Driven Skill
@@ -88,6 +88,7 @@ Unsure → ask; never guess.
 | spread a kind's endpoints over several folders (hundreds of documents) | `references/kinds.md` → aliases |
 | make a document or an operation post into a journal | `references/document.md` → `references/journal.md` |
 | create a document on basis of another (a return from a shipment, a payment from an order) | `references/document.md` → `basedOn` |
+| a button on a document card that fills it by the author's procedure (rows from the ledger) | `references/document.md` → `fill` |
 | declare what a journal stores | `references/journal.md` |
 | number documents with a series | `references/kinds.md` → `references/document.md` |
 | declare a chart of accounts | `references/accplan.md` |
