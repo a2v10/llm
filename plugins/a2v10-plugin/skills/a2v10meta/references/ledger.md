@@ -193,6 +193,7 @@ Ledger з ключем `"currency": "/catalog/currency"`; документ у в
 ## Екрани
 
 - **index** — стрічка **плечей**, як index журналу: колонки з baseline і `fields`, фільтр періоду за `Date`, смуга `Edit`. `Acc` / `CorrAcc` показуються за `presentation` плану ([accplan.md](accplan.md)). Журнал «Дт | Кт | Сума» — це `InOut = 1`, прочитаний як `Acc | CorrAcc`; окремою формою index його немає.
+- **edit** — картка плеча лише для перегляду, як рядок журналу ([journal.md](journal.md) → «UI журналу», version >= 8681).
 - **`ShowTrans`** документа — вкладка на кожен ledger, у який він проводить.
 
 **Локалізація**, яку дає застосунок ([localization.md](localization.md)): підписи полів автора (`@[Document]`, `@[Moniker]`, `@[Row]`, …). `@[InOut]`, `@[Acc]`, `@[CorrAcc]`, `@[Operation]` дає платформа.

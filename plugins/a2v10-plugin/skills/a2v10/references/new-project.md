@@ -26,10 +26,10 @@ scaffold first.
 
 ## 2. Build the infrastructure (scaffold)
 
-**Target must be greenfield.** If a `model.json` already exists anywhere in the tree — the
-platform's defining marker — stop: an A2v10 app is already here, so this is the *existing-project*
-path (SKILL.md §6 → `existing-project.md`), not this one. Otherwise scaffold into an empty
-directory: the current one if empty, else a new `<AppName>/`. Never scaffold over existing files.
+**Target must be greenfield.** If `a2 app config` answers anything but `Root host not found`, stop:
+an A2v10 app is already here, so this is the *existing-project* path (SKILL.md §6 →
+`existing-project.md`), not this one. Otherwise scaffold into an empty directory: the current one if
+empty, else a new `<AppName>/`. Never scaffold over existing files.
 
 The scaffold (`scaffold/` in this skill) is a bare, runnable A2v10 app — no demo entities,
 no `.md` files:

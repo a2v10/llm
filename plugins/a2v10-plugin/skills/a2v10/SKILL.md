@@ -7,7 +7,7 @@ description: >
   A2v10 endpoint, or files matching the A2v10 layout — including when it merely asks what A2v10
   is, what can be built with it, or how to start. Do NOT use for generic
   SQL, XAML, or TypeScript unrelated to A2v10.
-  Platform build 8680.
+  Platform build 8681.
 ---
 
 # A2v10 Platform Skill
@@ -27,7 +27,7 @@ not from here (see **§6 Workflow**).
 
 ## 2. Tooling
 
-A read-only CLI named **`a2`** inspects a project for you — its config (`a2 app config` — tenancy, modules, …) and database (tables, columns, references), and it loads a view through the engine's own loader (`a2 view validate`), as JSON. It is the standard way to learn an existing project, and the tool that every *use the `a2` CLI to …* in this skill refers to. The command set grows over time.
+A CLI named **`a2`** inspects a project for you — its config (`a2 app config` — tenancy, modules, …) and database (tables, columns, references), and it loads a view through the engine's own loader (`a2 view validate`), as JSON. It is the standard way to learn an existing project, and the tool that every *use the `a2` CLI to …* in this skill refers to. The commands this skill names only read; the tool has others, and they are not this skill's. The command set grows over time.
 
 **`a2` is required — check `a2 --version` before any work, new project or existing.** Missing → install it from NuGet ([A2v10.CLI](https://www.nuget.org/packages/A2v10.CLI)) at the version `references/cli.md` → Availability names; can't install → stop and tell the user. Never proceed without it. Commands and output shapes → `references/cli.md`.
 
@@ -81,7 +81,7 @@ The elements come in two kinds:
 
 ### Must — break it and it does not work (engine contract)
 
-- **The database is not yours — never connect to it yourself.** No DDL, no DML, not even `select`; with any tool, from any language, under any credentials you find — found credentials are not permission. The single door, by design: the read-only `a2` CLI (`a2 db …`). Applying SQL to a database is always the **user's** action — regenerate the bundle yourself (next bullet), then say *"apply `<outputFile>` to database `<database>` on `<server>`, and tell me when done"* — **all three resolved**, the path from the module's `sql.json`, the other two from one `a2 db info` — and continue only after they confirm.
+- **The database is not yours — never connect to it yourself.** No DDL, no DML, not even `select`; with any tool, from any language, under any credentials you find — found credentials are not permission. The single door, by design: `a2` — and this skill uses only `a2 db …`, which only reads. Applying the SQL this skill writes is always the **user's** action — regenerate the bundle yourself (next bullet), then say *"apply `<outputFile>` to database `<database>` on `<server>`, and tell me when done"* — **all three resolved**, the path from the module's `sql.json`, the other two from one `a2 db info` — and continue only after they confirm.
 - **What you write is never what runs.** `.sql` fragments and `.template.ts` never reach their consumer as written: `sql.json` collects the fragments into `outputFile` (that file, not your `.sql`, is what gets applied to the database), and TypeScript compiles each `.ts` into the `.js` beside it (that file, not your `.ts`, is what the runtime loads). Add C# for a `clr` command and its assembly is a third output — loaded by the host from its own output at startup (→ `references/clr.md`). Everything else — xaml, `model.json`, `menu.json`, localization — is read live and takes effect on save. Touched a view (`.vxaml`/`.xaml`) → `a2 view validate <view-file>` on it (`references/cli.md`). Touched a fragment or a `.ts` → build the module's csproj — the one beside `sql.json` in the module's `root` (`a2 app config`), never the one in `hostRoot`, which has a `sql.json` too (`dotnet build <that>.csproj`). **That project only** — you build the host once, at setup, and never again. The build is **yours**; applying the SQL stays the user's. Touched a `.cs` → the host must be rebuilt and restarted, and that is the **user's** step: ask them to rebuild and restart the app (Run in Visual Studio stops, rebuilds and starts it; `dotnet build` fails while it runs).
 - Access data only through stored procedures; never raw SQL.
 - Procedures must exist under the **exact** name — either the one the runtime **derives** from `model` (`<schema>.[<model>.<Verb>]`) or the one a `command` names **explicitly** (`procedure`). A misnamed proc is simply not found.
@@ -116,9 +116,9 @@ question, not a task → **orientation**, `references/intro.md`: answer, write n
 setup. An action named (create / add / fix / build …) is a task → continue. Ambiguous → question.
 
 1. **CLAUDE.md carries A2v10 state** — a `## Platform` section naming A2v10 → read it (and glance at `DOMAIN.md`): it carries the project's state and routing — a bare app's `## Semantics` stub routes its first domain task itself (→ `references/new-semantic.md`). Work the task → §7 Dispatch.
-2. **It does not** — no `CLAUDE.md`, or one that is not ours (a generic file, another agent's) → **onboarding, exactly once.** The fork is exclusive, on one check: **is there a `model.json` anywhere in the tree?** (the platform's defining marker — §3):
-   - **absent** → new project → `references/new-project.md`
-   - **present** → existing project → `references/existing-project.md`
+2. **It does not** — no `CLAUDE.md`, or one that is not ours (a generic file, another agent's) → **onboarding, exactly once.** The fork is exclusive, on one check: **what does `a2 app config` answer?**
+   - **`Root host not found`** → new project → `references/new-project.md`
+   - **anything else** → existing project → `references/existing-project.md`. Another error is a host that is there and broken: it says what is wrong — tell the user.
 
    Both end with the A2v10 sections in `CLAUDE.md` and `DOMAIN.md` written — **append to an existing file, never overwrite it** — after that, only path 1 ever runs.
 

@@ -88,6 +88,8 @@ Returns application-level decisions that must be **written into CLAUDE.md** duri
 
 `data` may contain other fields too — **not yours**: they serve other tools. Ignore them, read only `multiTenant`, `hostRoot` and `modules`.
 
+**Errors.** `Root host not found` — the folder `a2` runs from has no host: no application here. Any other error is a host that is there and cannot be read — two host folders or two projects, an `appsettings.json` or `.csproj` that does not parse, a module `Path` to a folder that does not exist; the message names the file. Tell the user.
+
 ### `modules` — modules and routing
 
 An endpoint URL may start with a module prefix: `/[$<module>]/<path>/<action>/<id>`. Each entry:
@@ -106,8 +108,9 @@ The `prefix`↔`root` mapping exists **only in this config**. The names are unre
 
 ## Commands `a2 db`
 
-The **only** door to a database, by design — read-only inspection. Any other path (any tool, any
-language, any credentials you find) is forbidden; applying SQL is the user's action (SKILL.md §4).
+`a2` is the **only** door to a database, by design; this skill uses only `a2 db …`, and these
+commands only read. Any other path (any tool, any language, any credentials you find) is forbidden;
+applying the SQL this skill writes is the user's action (SKILL.md §4).
 
 **Every `a2 db …` refuses to run against a system database** — see the guard under `a2 db info`.
 

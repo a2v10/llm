@@ -9,9 +9,11 @@ description: >
   word A2v10), when asked to create or start a new A2v10 application and
   the folder has no model.json and no metadata.json yet, unless the request
   already says classic: this skill asks whether metadata-driven or classic;
-  classic then hands off to the a2v10 skill.
+  classic then hands off to the a2v10 skill. Also ahead of it when the
+  project contains metadata.json files and has no CLAUDE.md: the
+  onboarding is this skill's.
   Endpoint folder without metadata.json: a2v10 skill.
-  Platform build 8680.
+  Platform build 8681.
 ---
 
 # A2v10 Metadata-Driven Skill

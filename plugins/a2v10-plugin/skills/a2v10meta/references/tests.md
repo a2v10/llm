@@ -63,11 +63,11 @@
 
 | Крок | Ключі | Що робить |
 |---|---|---|
-| `save` | `name`, `at`, `data`, `op` 🚧 | нове ім'я — новий запис; відоме ім'я — правка того самого запису (`at` мусить збігатись) |
+| `save` | `name`, `at`, `data`, `op` | нове ім'я — новий запис; відоме ім'я — правка того самого запису (`at` мусить збігатись) |
 | `post` / `unpost` | `name` | проводить / розпроводить документ. Адреса береться із запису |
 | `expect` | `record`, `data` | відкриває запис і звіряє названі поля |
 | `expect` | `at`, `list` | відкриває список і звіряє рядки |
-| `expect` | `report`, `rows`, `filter`, `groupBy` | будує звіт і звіряє рядки (version >= 8674) — «Звіт» нижче |
+| `expect` | `report`, `rows`, `filter`, `groupBy`, `choose` | будує звіт і звіряє рядки (version >= 8674) — «Звіт» нижче |
 
 **`at`** — адреса endpoint-а, як у меню: `/catalog/agent`, `/document/waybillmove`. Раннер відкриває лише `catalog` і `document`; звіт — лише крок `expect report`.
 
@@ -78,7 +78,7 @@
 - `Id` записів сценарію не пишеться ніде: їх генерує база;
 - дата — `"yyyy-MM-dd"`.
 
-**`save`** нового запису стартує з того, з чого стартує екран, — з `initialValues`. 🚧 **`op`** — операція документа з `operations`, коротким ім'ям (`"op": "supplier"`), як `?Op=` в адресі; лише для нового запису. Раннер ключа ще не читає: сьогодні новий документ стартує з першої операції списку, і сценарій перевіряє лише її. Складений код у `data.Operation` не пишеться — його будує платформа. Колекцію в `data` замінено цілком: рядки, яких немає в `data`, видаляються.
+**`save`** нового запису стартує з того, з чого стартує екран, — з `initialValues`. **`op`** — операція документа з `operations`, коротким ім'ям (`"op": "supplier"`), як `?Op=` в адресі (version >= 8681). Без `op` новий документ стартує з першої операції списку. Лише для нового запису: на збереженому — падіння. Ім'я, якого документ не перелічує, — падіння зі списком операцій. Складений код у `data.Operation` не пишеться — його будує платформа. Колекцію в `data` замінено цілком: рядки, яких немає в `data`, видаляються.
 
 **`expect record`** звіряє тільки названі поля: чого сценарій не назвав, того він не стверджує. Колекція звіряється цілком — кількість рядків і порядок, у рядку — названі поля. Ім'я поля, якого в моделі немає, — падіння, не мовчання.
 
@@ -99,7 +99,8 @@
     { "Acc": { "Id": "631" }, "CtSum": 50, "CtEnd": 50 } ] }
 ```
 
-- **`groupBy`** — з `groups` звіту, по порядку; у звіту з `groups` — обов'язковий. `trialBalance`, `chessboard`, `accountSchema`, `accountEntries`, `accountCard` і `balanceCheck` мають фіксовані рядки, `groupBy` не пишеться; `accountTurnover` — з `groups`, як `turnover`.
+- **`groupBy`** — з `groups` звіту, по порядку; у звіту з `groups` — обов'язковий. `trialBalance`, `chessboard`, `accountSchema`, `accountEntries`, `accountCard` і `balanceCheck` мають фіксовані рядки, `groupBy` не пишеться; `accountTurnover` і `pivot` — з `groups`, як `turnover`.
+- **`choose`** — лише в `pivot`: міра й що в клітинці, `{ "Data": "Sum", "Cell": "in" }`; ненаписане — з `defaults` звіту (version >= 8681).
 - **`filter`** — `Period` як `{ "From": "yyyy-MM-dd", "To": "yyyy-MM-dd" }` (немає — усі дати); вимір з `filters` звіту — посиланням. Ім'я, якого звіт не знає, — падіння.
 - **Імена чисел у рядку** дає тип звіту:
 
@@ -112,6 +113,7 @@
   | `accountSchema` | `CorrAcc`; `DtSum`, `CtSum`. Сальдо — лише в `summary`: `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd` (version >= 8677) |
   | `accountEntries` | плече: документ — поле ledger-а типу `document` (`Document`) і типу `moniker` (`Moniker`, version >= 8678), операція — типу `operation`, `CorrAcc`, `Date`; `DtSum`, `CtSum`. `summary` — `DtSum`, `CtSum` (version >= 8677) |
   | `accountCard` | документ × сторона: `Document`, `Operation` (за типом, як в `accountEntries`), `Date`; `DtSum`, `CtSum`, `DtBalance`, `CtBalance`. `summary` — `DtStart`, `CtStart`, `DtSum`, `CtSum`, `DtEnd`, `CtEnd`. З `Currency` у `filters` — ті самі імена з префіксом `Cur` (`CurCtSum`, `CurCtBalance`, `CurCtEnd`), порожні без валюти у `filter` (version >= 8678) |
+  | `pivot` | групи з `groupBy`; `Edge` — крайня колонка; `Cells` — `[ { "Key", "Name", "Value" } ]` по колонках `cols`, у кожному рядку всі; `summary` — `Edge` і `Cells` (version >= 8681) |
   | `balanceCheck` | `Acc`; кожне посилання плеча, крім походження (`Company`, `Item`, `Store`, …); `FirstDate`, `MinDate`; `MinBalance`, `End` — Дт − Кт зі знаком. `summary` немає (version >= 8678) |
 
   Рахунок — `{ "Id": "<код>" }`. Колекція рахунків (`Cross`, `DtCross`, `CtCross`) — `[ { "Key": "<код>", "Sum": … } ]`: кожен рахунок цієї колекції, що має оборот у звіті, за зростанням коду, в усіх рядках однаково; без обороту в цьому рядку — елемент без `Sum`. Звіряється з порядком, тож, на відміну від чисел рядка, пишуться всі елементи. `accountTurnover`, `accountSchema`, `accountEntries` і `accountCard` без `Acc` у `filter` не будуються.

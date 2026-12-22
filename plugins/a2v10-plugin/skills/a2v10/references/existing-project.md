@@ -1,8 +1,8 @@
 # Existing project — discover the semantics
 
-**Guard — confirm there is an app first.** No `model.json` anywhere in the tree → there is no
-A2v10 app here yet; this is the *new-project* path (SKILL.md §6 → `new-project.md`), not this one.
-Do not proceed — discovery has nothing to read.
+**Guard — confirm there is an app first.** `a2 app config` answers `Root host not found` → there
+is no A2v10 app here yet; this is the *new-project* path (SKILL.md §6 → `new-project.md`), not this
+one. Do not proceed — discovery has nothing to read.
 
 The app already embodies its semantics; **discover and record, never invent.** You are not its
 author — every reconstructed fact is a belief about someone else's code until an artifact confirms

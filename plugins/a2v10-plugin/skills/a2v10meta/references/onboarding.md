@@ -4,7 +4,7 @@ Reached from `SKILL.md` §6 when the project has no `CLAUDE.md`. It ends with `C
 
 ## Which way this goes — one check
 
-**Are any endpoints already declared?** A `<kind>/` subfolder with a `metadata.json` in it, or any endpoint folder with a `model.json` — a classic one, `references/classic.md` — under a module root from `a2 app config`. A folder with no host yet has none: there `a2 app config` answers `Root host not found`.
+**Are any endpoints already declared?** A `<kind>/` subfolder with a `metadata.json` in it, or any endpoint folder with a `model.json` — a classic one, `references/classic.md` — under a module root from `a2 app config`. A folder with no host yet has none: there `a2 app config` answers `Root host not found`. Another error is a host that is there and broken — it says what is wrong; tell the user.
 
 - **none** → **a new application.** Everything below applies as written.
 - **some** → **an application that exists and was simply never recorded.** Nothing is being created: **do not copy `scaffold/`, do not touch a declaration that is already there.** Missing are `CLAUDE.md` and `DOMAIN.md`, and nothing else — except in a classic application whose host does not reference `A2v10.Metadata`: it also needs the package and `services.UseAppMetadata()`, as `scaffold/WebApp` has them. Name both to the user; the host project is theirs.

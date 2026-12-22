@@ -7,8 +7,8 @@ onboarding (§6) still runs once, later, when the first real task arrives.
 
 ## 1. Look — never ask what a command answers
 
-- `model.json` anywhere in the tree → an app is already here (the platform's defining marker).
 - `a2 --version` → the CLI; missing → install it (`cli.md`) before the checks below.
+- `a2 app config` → anything but `Root host not found` → an app is already here.
 - `dotnet --version` → the SDK; needed to build. Report its absence, don't install it.
 
 The database is checked where it matters, not here: an existing app — `a2 db info` (`exists`/`platform`
